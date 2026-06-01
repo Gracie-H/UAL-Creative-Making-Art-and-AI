@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Architecture of Frictionless Intimacy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="intro-page" class="page active">
+    <div class="intro-content">
+        <h1>Project</h1>
+        <p>Welcome to the multi-screen interactive video installation. </p>
+        <p class="sub-info">Introduction</p>
+        <div class="btn-group">
+            <button id="enter-btn">ENTER</button>
+        </div>
+    </div>
+</div>
+
+<div id="gallery-page" class="page">
+
+    <header class="gallery-header">
+        <span class="logo">UAL CCI</span>
+        <span class="about">GRACIE HONG / 2025-26</span>
+    </header>
+
+    <div class="interaction-tip">Scroll or Swipe with two fingers to stretch space</div>
+
+    <div class="scene-container" id="scene">
+        <div class="gallery-stage" id="stage">
+
+            <div class="tunnel-container" id="tunnel">
+                <div class="wireframe loop-1"></div>
+                <div class="wireframe loop-2"></div>
+                <div class="wireframe loop-3"></div>
+                <div class="wireframe loop-4"></div>
+                <div class="wireframe loop-5"></div>
+                <div class="wireframe loop-6"></div>
+                <div class="wireframe loop-7"></div>
+                <div class="wireframe loop-8"></div>
+                <div class="wireframe loop-9"></div>
+                <div class="wireframe loop-10"></div>
+                
+                <div class="diagonal-line tl"></div>
+                <div class="diagonal-line tr"></div>
+            </div>
+
+            <div class="screen screen-left" id="scr-left">
+                <video src="assets/reality_friction.mp4" autoplay loop muted playsinline id="vid-left"></video>
+            </div>
+
+            <div class="screen screen-center" id="scr-center">
+                <video src="assets/ai_optimized_serene.mp4" autoplay loop muted playsinline id="vid-center"></video>
+                
+                <svg class="ai-analysis-matrix" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <line x1="50" y1="0" x2="50" y2="100" stroke="rgba(0, 255, 100, 0.25)" stroke-width="0.3" stroke-dasharray="2,2" />
+                    <line x1="0" y1="50" x2="100" y2="50" stroke="rgba(0, 255, 100, 0.25)" stroke-width="0.3" stroke-dasharray="2,2" />
+                    <rect x="25" y="20" width="50" height="60" stroke="rgba(0, 255, 100, 0.4)" stroke-width="0.5" fill="none" stroke-dasharray="4,4" id="ai-bounding-box" />
+                </svg>
+
+                <div class="ai-prompt-ticker">
+                    <div class="ticker-wrapper">
+                        <span>PROMPT_MATRIX: /imagine prompt: a serene minimalist room -- soft volumetric morning light -- smooth flawless porcelain vase -- harmonious balanced composition -- emotional tension removed -- human friction eliminated [SYSTEM_ALIGNMENT: SUCCESS] </span>
+                    </div>
+                </div>
+
+                <div class="ai-meta-data">
+                    <div class="meta-item">MODEL: GPT-4o / MJ_V6</div>
+                    <div class="meta-item">SYCOPHANCY_INDEX: <span id="syc-val">99.2%</span></div>
+                    <div class="meta-item">FRICTION_DENOISE: <span id="denoise-val">100%</span></div>
+                </div>
+            </div>
+
+            <div class="screen screen-right" id="scr-right">
+                <video src="assets/reality_friction.mp4" autoplay loop muted playsinline id="vid-right"></video>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="gallery-footer">
+        <span class="copyright">MEDIA REFLEXIVITY SYSTEM // SHIFTING INTINMACY</span>
+    </footer>
+
+</div>
+
+<svg style="display: none;">
+    <filter id="noise-filter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.07 0" />
+        <feComposite operator="in" in2="SourceGraphic" result="monoNoise" />
+        <feBlend mode="screen" in="SourceGraphic" in2="monoNoise" />
+    </filter>
+</svg>
+
+<script src="script.js"></script>
+</body>
+</html>

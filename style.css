@@ -1,0 +1,219 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background: #0a0201; 
+    color: #e5dcda;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.page.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#intro-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #9b7659; 
+    color: #1a0504;
+    padding: 40px;
+}
+
+.intro-content {
+    max-width: 600px;
+    text-align: left;
+}
+
+.intro-content h1 {
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+}
+
+.intro-content p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.intro-content .sub-info {
+    font-size: 1rem;
+    opacity: 0.75;
+}
+
+.btn-group {
+    margin-top: 40px;
+}
+
+.intro-content button {
+    padding: 12px 40px;
+    background: transparent;
+    border: 2px solid #1a0504;
+    color: #1a0504;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+}
+
+.intro-content button:hover {
+    background: #1a0504;
+    color: #9b7659;
+}
+
+
+#gallery-page {
+    background: #0a0201;
+}
+
+.gallery-header {
+    position: absolute;
+    top: 0; width: 100%;
+    padding: 30px 50px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    z-index: 50;
+    color: #6e5f5e;
+}
+.gallery-header .logo { color: #e5dcda; font-weight: 600; }
+
+
+.interaction-tip {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: #4a3b3a;
+    text-transform: uppercase;
+    pointer-events: none;
+    animation: pulse 2.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+}
+
+
+.scene-container {
+    width: 100%;
+    height: 100%;
+    perspective: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gallery-stage {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    transform-style: preserve-3d;
+}
+
+.tunnel-container {
+    position: absolute;
+    width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
+
+
+.wireframe {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(139, 44, 33, 0.2); 
+    width: 100vw; height: 100vh;
+}
+.loop-1  { transform: translate(-50%, -50%) translateZ(0px); }
+.loop-2  { transform: translate(-50%, -50%) translateZ(-150px) scale(0.85); }
+.loop-3  { transform: translate(-50%, -50%) translateZ(-300px) scale(0.7); }
+.loop-4  { transform: translate(-50%, -50%) translateZ(-450px) scale(0.55); }
+.loop-5  { transform: translate(-50%, -50%) translateZ(-600px) scale(0.42); }
+.loop-6  { transform: translate(-50%, -50%) translateZ(-750px) scale(0.32); }
+.loop-7  { transform: translate(-50%, -50%) translateZ(-900px) scale(0.24); }
+.loop-8  { transform: translate(-50%, -50%) translateZ(-1050px) scale(0.18); }
+.loop-9  { transform: translate(-50%, -50%) translateZ(-1200px) scale(0.12); }
+.loop-10 { transform: translate(-50%, -50%) translateZ(-1350px) scale(0.06); border-color: rgba(139, 44, 33, 0.4); }
+
+.diagonal-line {
+    position: absolute;
+    width: 150%; height: 1px;
+    background: rgba(139, 44, 33, 0.1);
+    top: 50%; left: -25%;
+    transform-origin: center;
+}
+.diagonal-line.tl { transform: rotate(28deg); }
+.diagonal-line.tr { transform: rotate(-28deg); }
+
+
+.screen {
+    position: absolute;
+    left: 50%; top: 50%; 
+    overflow: hidden;
+    background: #ffffff; 
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+
+.screen-center {
+    width: 540px;
+    height: 310px;
+}
+
+
+.screen-left {
+    width: 480px;
+    height: 360px;
+}
+
+
+.screen-right {
+    width: 480px;
+    height: 360px;
+}
+
+
+.gallery-footer {
+    position: absolute;
+    bottom: 0; width: 100%;
+    padding: 30px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 50;
+    font-size: 0.75rem;
+    color: #4a3b3a;
+}
