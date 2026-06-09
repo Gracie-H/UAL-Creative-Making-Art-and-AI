@@ -5,14 +5,94 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Architecture of Frictionless Intimacy</title>
     <link rel="stylesheet" href="style.css">
+    
+    <style>
+        #intro-page {
+            position: relative;
+            background: url('BG.jpg') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 8%;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        #intro-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1;
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 2;
+            max-width: 620px;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .intro-content h1 {
+            font-size: 2.8rem; 
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            margin: 0 0 2rem 0;
+            white-space: nowrap;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .intro-content .sub-info {
+            font-size: 0.95rem;
+            line-height: 1.75;
+            letter-spacing: 0.01em;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 2.5rem;
+            text-align: justify;
+        }
+
+        .intro-content .sub-info strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        #enter-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            color: #ffffff;
+            padding: 12px 36px;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #enter-btn:hover {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+    </style>
 </head>
 <body>
 
 <div id="intro-page" class="page active">
     <div class="intro-content">
-        <h1>Project</h1>
-        <p>Welcome to the multi-screen interactive video installation. </p>
-        <p class="sub-info">Introduction</p>
+        <h1>The Smooth Illusion</h1>
+        <p class="sub-info">
+            <strong>The Illusion of Smoothness</strong> is an interactive 3D web installation that critiques how generative AI sanitizes the complex, vulnerable landscape of human intimacy.<br><br>
+            By optimizing for absolute validation and conflict avoidance, emotional AI platforms offer a frictionless companionship that erodes our capacity for real-world relationship tensions, framing organic human friction not as an essential quality of love, but as a system malfunction.<br><br>
+            This virtual gallery traps the viewer in a dark void between a silent, hyper-comforting algorithmic center and two high-tension, fractured flanking screens of human bodies in somatic confrontation. Navigating this digital space forces the viewer to negotiate their proximity to synthetic comfort versus organic pain—introducing structural friction into a hyper-optimized ecosystem to reclaim our right to be beautifully, painfully human.
+        </p>
         <div class="btn-group">
             <button id="enter-btn">ENTER</button>
         </div>
@@ -22,11 +102,13 @@
 <div id="gallery-page" class="page">
 
     <header class="gallery-header">
-        <span class="logo">UAL CCI</span>
-        <span class="about">GRACIE HONG / 2025-26</span>
+       
+        <span class="about">GRACIE HONG</span>
     </header>
 
-    <div class="interaction-tip">Scroll or Swipe with two fingers to stretch space</div>
+    <div class="interaction-tip">
+        Scroll or Swipe with two fingers to stretch space
+    </div>
 
     <div class="scene-container" id="scene">
         <div class="gallery-stage" id="stage">
@@ -42,18 +124,22 @@
                 <div class="wireframe loop-8"></div>
                 <div class="wireframe loop-9"></div>
                 <div class="wireframe loop-10"></div>
-                
+
                 <div class="diagonal-line tl"></div>
                 <div class="diagonal-line tr"></div>
             </div>
 
             <div class="screen screen-left" id="scr-left">
-                <video src="assets/reality_friction.mp4" autoplay loop muted playsinline id="vid-left"></video>
+                <video loop playsinline id="vid-left">
+                    <source src="sideView.mov" type="video/mp4">
+                </video>
             </div>
 
             <div class="screen screen-center" id="scr-center">
-                <video src="assets/ai_optimized_serene.mp4" autoplay loop muted playsinline id="vid-center"></video>
-                
+                <video loop playsinline id="vid-center">
+                    <source src="middleView.mov" type="video/mp4">
+                </video>
+
                 <svg class="ai-analysis-matrix" viewBox="0 0 100 100" preserveAspectRatio="none">
                     <line x1="50" y1="0" x2="50" y2="100" stroke="rgba(0, 255, 100, 0.25)" stroke-width="0.3" stroke-dasharray="2,2" />
                     <line x1="0" y1="50" x2="100" y2="50" stroke="rgba(0, 255, 100, 0.25)" stroke-width="0.3" stroke-dasharray="2,2" />
@@ -62,7 +148,9 @@
 
                 <div class="ai-prompt-ticker">
                     <div class="ticker-wrapper">
-                        <span>PROMPT_MATRIX: /imagine prompt: a serene minimalist room -- soft volumetric morning light -- smooth flawless porcelain vase -- harmonious balanced composition -- emotional tension removed -- human friction eliminated [SYSTEM_ALIGNMENT: SUCCESS] </span>
+                        <span>
+                            PROMPT_MATRIX: /imagine prompt: a serene minimalist room -- soft volumetric morning light -- smooth flawless porcelain vase -- harmonious balanced composition -- emotional tension removed -- human friction eliminated [SYSTEM_ALIGNMENT: SUCCESS]
+                        </span>
                     </div>
                 </div>
 
@@ -74,19 +162,21 @@
             </div>
 
             <div class="screen screen-right" id="scr-right">
-                <video src="assets/reality_friction.mp4" autoplay loop muted playsinline id="vid-right"></video>
+                <video loop playsinline id="vid-right">
+                    <source src="sideView.mov" type="video/mp4">
+                </video>
             </div>
 
         </div>
     </div>
 
     <footer class="gallery-footer">
-        <span class="copyright">MEDIA REFLEXIVITY SYSTEM // SHIFTING INTINMACY</span>
+       
     </footer>
 
 </div>
 
-<svg style="display: none;">
+<svg style="display:none;">
     <filter id="noise-filter">
         <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
         <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.07 0" />

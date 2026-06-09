@@ -13,17 +13,26 @@ let currentSliderVal = 800;
 let currentMouseX = 0;
 let currentMouseY = 0;
 
-
 enterBtn.addEventListener('click', () => {
     introPage.classList.remove('active');
     setTimeout(() => {
         introPage.style.display = 'none';
         galleryPage.classList.add('active');
+        
+        const allVideos = document.querySelectorAll('video');
+        allVideos.forEach(vid => {
+            vid.muted = false; 
+            vid.currentTime = 0;
+            vid.play().catch(err => {
+                vid.muted = true;
+                vid.play();
+            });
+        });
+
         updateSpaceTransform(0, 0);
     }, 600);
 });
 
-// Depth Control
 window.addEventListener('wheel', (e) => {
     if (!galleryPage.classList.contains('active')) return;
     e.preventDefault(); 
@@ -35,7 +44,6 @@ window.addEventListener('wheel', (e) => {
     updateSpaceTransform(currentMouseX, currentMouseY);
 }, { passive: false });
 
-
 window.addEventListener('mousemove', (e) => {
     if (!galleryPage.classList.contains('active')) return;
 
@@ -45,7 +53,6 @@ window.addEventListener('mousemove', (e) => {
     updateSpaceTransform(currentMouseX, currentMouseY);
 });
 
-
 function updateSpaceTransform(mx, my) {
     const rotateY = mx * 10;
     const rotateX = -my * 6;
@@ -54,12 +61,14 @@ function updateSpaceTransform(mx, my) {
     scene.style.perspective = `${currentSliderVal}px`;
     const depthFactor = currentSliderVal / 800; 
 
+    if (tunnel) {
+        tunnel.style.transform = `translateZ(${(currentSliderVal - 800) * 0.4}px)`;
+    }
     
     const centerZ = -500 * depthFactor;
     const centerScale = (1 / depthFactor) * (1 + Math.abs(mx) * 0.15); 
     centerScreen.style.transform = `translate(-50%, -50%) translateZ(${centerZ}px) scale(${centerScale})`;
 
-    
     const sideZ = -250 * depthFactor;
     const sideX = 450 + (depthFactor - 1) * 120;
     const frictionX = mx * 35; 
@@ -68,17 +77,20 @@ function updateSpaceTransform(mx, my) {
     leftScreen.style.transform = `translate(-50%, -50%) translate3d(${-sideX + frictionX}px, ${frictionY}px, ${sideZ}px) rotateY(65deg)`;
     rightScreen.style.transform = `translate(-50%, -50%) translate3d(${sideX + frictionX}px, ${frictionY}px, ${sideZ}px) rotateY(-65deg)`;
 
-
     const boundingBox = document.getElementById('ai-bounding-box');
     if (boundingBox) {
         boundingBox.setAttribute('x', (25 + mx * 4).toString());
         boundingBox.setAttribute('y', (20 + my * 2).toString());
     }
+}
 
-
+setInterval(() => {
     const vidLeft = document.getElementById('vid-left');
     const vidRight = document.getElementById('vid-right');
-    if (vidLeft && vidRight && Math.abs(vidLeft.currentTime - vidRight.currentTime) > 0.05) {
-        vidRight.currentTime = vidLeft.currentTime; 
+    
+    if (vidLeft && vidRight && !vidLeft.paused) {
+        if (Math.abs(vidLeft.currentTime - vidRight.currentTime) > 0.1) {
+            vidRight.currentTime = vidLeft.currentTime;
+        }
     }
-}
+}, 400);
